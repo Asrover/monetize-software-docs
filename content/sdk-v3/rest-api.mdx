@@ -126,7 +126,8 @@ Idempotency-Key: <uuid-v4>    (mandatory for production)
   "trial_days": null,
   "ignoreActivePurchase": false,
   "userMeta": { "source": "email_campaign_q2" },
-  "localCurrency": "EUR"
+  "localCurrency": "EUR",
+  "offerId": "306"
 }
 ```
 
@@ -138,6 +139,7 @@ Idempotency-Key: <uuid-v4>    (mandatory for production)
 - `ignoreActivePurchase` — pass `true` for renew/upgrade flows; otherwise the backend returns `409` if the user already has an active subscription.
 - `userMeta` — JSON metadata stored against the user's row on this paywall.
 - `localCurrency` — ISO 4217 hint for geo pricing (the backend may override based on its own GeoIP).
+- `offerId` — optional. ID of the offer to apply, from `bootstrap.offers[].id`. An offer with an **end date** is applied by the backend automatically even without this field, to every price of the paywall. An offer with a **duration timer** is applied only when `offerId` is passed — so you can pass it for some prices (for example, yearly plans) and omit it for others. The backend checks that the offer is connected to this paywall, active and applicable to the buyer; if not, the checkout is created at the full price, without an error.
 
 **Response (200)**
 
@@ -149,7 +151,7 @@ Idempotency-Key: <uuid-v4>    (mandatory for production)
 }
 ```
 
-`acquiring` is one of `stripe`, `paddle`, `chargebee`, `freemius`, `overpay`.
+`acquiring` is one of `stripe`, `paddle`, `polar`, `freemius`, `chargebee`, `overpay`, `lava`, `dodo`, `creem`.
 
 **Errors**
 

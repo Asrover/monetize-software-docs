@@ -14,7 +14,7 @@ Payment processors are the backbone of your monetization infrastructure, handlin
 
 A **Payment Processor** is a secure intermediary service that:
 
-- **Connects** your application to payment systems (Stripe, Paddle)
+- **Connects** your application to payment systems (Stripe, Paddle, Polar, Freemius, Chargebee)
 - **Processes** customer transactions and subscription payments
 - **Manages** payment flows, including checkout, billing, and refunds
 - **Handles** webhook notifications and payment status updates
@@ -35,11 +35,8 @@ graph TD
     C -->|No| D["Login/Registration"]
     C -->|Yes| E["Payment Processor routes to payment system"]
     D --> E
-    E --> F{"Stripe or Paddle?"}
-    F -->|Stripe| G["Stripe processes payment"]
-    F -->|Paddle| H["Paddle processes payment"]
-    G --> I["Webhook notification"]
-    H --> I
+    E --> F["Payment system (Stripe, Paddle, Polar, Freemius, Chargebee) processes payment"]
+    F --> I["Webhook notification"]
     I --> J["Update user access"]
     J --> K["Customer receives access"]
 ```
@@ -54,11 +51,11 @@ When a customer decides to purchase your product or subscribe to your service, t
 
 ### Step 2: Processor Routes Payment
 
-The payment processor receives the payment request and routes it to the appropriate payment system (Stripe or Paddle) based on your configuration.
+The payment processor receives the payment request and routes it to the appropriate payment system (Stripe, Paddle, Polar, Freemius or Chargebee) based on your configuration.
 
 ### Step 3: Payment System Handles Transaction
 
-The payment system (Stripe/Paddle) processes the actual financial transaction with banks and card networks.
+The payment system processes the actual financial transaction with banks and card networks.
 
 ### Step 4: Webhook Notifications
 
@@ -99,7 +96,11 @@ For businesses with multiple companies or those concerned about payment processo
 
 ### How Traffic Distribution Works
 
-When multiple processors are connected to a paywall traffic is automatically split equally between all active processors
+When multiple processors are connected to a paywall, each one gets a **traffic share** that you set in the Payment Processor Manager (use **Distribute equally** for an even split). On SDK 3 paywalls you can also limit a processor to a list of countries, or exclude countries from it.
+
+A buyer stays with the processor they were first assigned to: a newly connected processor only receives new buyers, and existing subscriptions keep renewing where they were created.
+
+The examples below show an even split.
 
 <Tabs items={['2 Processors', '3+ Processors']}>
   <Tabs.Tab>
@@ -161,23 +162,21 @@ They simulate payments end to end, so you can debug the whole flow — checkout,
 
 ## Supported Payment Systems
 
-Our platform currently supports integration with the following payment systems:
+You can connect your own account in any of these payment systems — add it under **Payment Processors → New Payment Processor**:
 
-<Tabs items={["Stripe", "Paddle"]}>
-  <Tabs.Tab>
-    **Best for:** SaaS, e-commerce, international businesses **Features:** -
-    Global payment method support - Advanced fraud protection - Detailed
-    analytics and reporting - Strong developer tools - Subscription management
-    **Supported modes:** Test and Live **Webhook support:** ✅ Automatic
-    **Currencies:** 135+ supported
-  </Tabs.Tab>
-  <Tabs.Tab>
-    **Best for:** Digital products, software, online services **Features:** -
-    Built-in tax compliance - Merchant of record service - Global tax handling -
-    Subscription billing - Recovery tools **Supported modes:** Sandbox and
-    Production **Webhook support:** ✅ Automatic **Tax compliance:** ✅ Global
-  </Tabs.Tab>
-</Tabs>
+- **Stripe** — cards and many local payment methods, 135+ currencies, advanced fraud protection. Best for SaaS and international businesses.
+- **Paddle** — merchant of record: handles sales tax and VAT for you. Best for digital products and software.
+- **Polar** — merchant of record for software and digital products.
+- **Freemius** — merchant of record with a hosted checkout; prices and trial are synced from the paywall automatically.
+- **Chargebee** — subscription billing for complex billing setups.
+
+### Managed Processors
+
+Besides your own accounts, a paywall can be served by a payment processor that belongs to monetize.software — it is shown as "Managed processor" in the Payment Processor Manager. You can't create or edit managed processors yourself: our team connects them on request. Contact support or your manager (@monetize_manager_bot) and tell them which paywalls need one.
+
+### Payment Methods at Checkout
+
+Which cards and payment methods the buyer sees at checkout (Visa, Mastercard, UnionPay, Apple Pay, local methods and so on) is decided by the payment system and its account settings, not by monetize.software. There is no separate setting for a specific method on our side. To find out whether a method is available, check the payment system's documentation or dashboard.
 
 ## Getting Started
 
@@ -222,6 +221,6 @@ Ready to set up your payment processors? Here's your roadmap:
   </Accordion.Item>
   
   <Accordion.Item title="Which payment processors can I choose?">
-    Currently available are Stripe and Paddle, but we are working to add more options.
+    You can connect your own Stripe, Paddle, Polar, Freemius or Chargebee account. Processors managed by monetize.software are connected by our team on request — contact support or your manager.
   </Accordion.Item>
 </Accordion>

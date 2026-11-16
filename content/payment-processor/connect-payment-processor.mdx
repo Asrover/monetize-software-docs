@@ -95,7 +95,7 @@ After selecting your payment processors:
 When multiple payment processors are connected:
 
 <Callout type="info">
-  **Load Distribution:** Transactions are automatically distributed equally between all connected payment processors. This helps balance load and reduce dependency on a single provider.
+  **Load Distribution:** New buyers are distributed between the connected payment processors according to the traffic share you set for each one (use **Distribute equally** for an even split). On SDK 3 paywalls a processor can also be limited to, or excluded from, a list of countries. A buyer stays with the processor they were first assigned to, so a newly connected processor only receives new buyers.
 </Callout>
 
 ### Transaction Flow

@@ -240,6 +240,15 @@ const valueOffers = {
 }
 ```
 
+## How Discounts Are Applied at Checkout
+
+- **All prices of the paywall.** An offer is connected to the paywall as a whole and applies to every price on it. It can't be limited to a single price (for example, yearly plans only) in the offer settings. If you start the checkout yourself — through `createCheckout` or the [REST API](/docs-v2/sdk-v3/rest-api) — you can limit it on your side: use a duration offer and pass its `offerId` only for the prices that should get the discount.
+- **No start date.** An offer has only an end: an end date or a duration timer. It is active from the moment you connect it to the paywall, so to start a campaign on a given day, connect the offer on that day.
+- **End date vs duration.** An end-date offer is applied by the backend automatically. A duration offer counts down in the buyer's browser, so it is applied only when the checkout request carries its `offerId`: the SDK paywall UI passes it for you; with the REST API or a headless `createCheckout` you pass it yourself.
+- **Renewals.** On Stripe, Paddle, Polar and Freemius the discounted price becomes the price of the subscription: the discount applies to the first payment and to every renewal. A "first payment only" discount is not available.
+- **Freemius.** The discount is applied with a one-time coupon that the platform creates automatically for each checkout — nothing has to be set up in Freemius. The percentage must be a whole number from 1 to 99.
+- **Webhooks.** Webhook events don't include the offer ID, the discount percentage or the amount actually paid: `data.price` carries the base price. To tell promotional purchases apart, pass a marker in `userMeta` when you start the checkout — it comes back in `data.user.metadata`.
+
 ## Offer Management
 
 ### Multiple Offers
