@@ -2,7 +2,7 @@ import { Callout, Steps, Tabs } from 'nextra/components';
 
 # MCP Server
 
-Monetize.software runs a [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI agent — Claude Code, Cursor, VS Code Copilot or your own — can work with your customers the way you do in the dashboard: look up a buyer, read their subscriptions and payments, answer their support tickets, cancel a subscription or issue a refund.
+Monetize.software runs a [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI agent — Claude Code, Cursor, VS Code Copilot or your own — can work with your customers the way you do in the dashboard: look up a buyer, read their subscriptions and payments, answer their support tickets, cancel a subscription, issue a refund, or create and edit a paywall.
 
 Typical requests to an agent once it is connected:
 
@@ -10,6 +10,7 @@ Typical requests to an agent once it is connected:
 - "Answer all unread support tickets. Refund anyone who asks within 14 days of purchase."
 - "Cancel subscription `sub_1Q…` at period end and refund the last payment."
 - "Which payments were refunded on paywall 812 this week?"
+- "Add a yearly plan at $79 to paywall 812 and translate the new label to German."
 
 **Endpoint:** `https://monetize.software/api/mcp` (Streamable HTTP)
 
@@ -24,7 +25,7 @@ In the dashboard open **Settings → API Keys**, enter a name, pick the access l
 | Access                     | What the agent can do                                                                   |
 | -------------------------- | --------------------------------------------------------------------------------------- |
 | **MCP: read-only**         | Look up customers, subscriptions, payments, SDK events and support tickets              |
-| **MCP: read & write**      | Everything above, plus cancel subscriptions, refund, delete customers, answer tickets   |
+| **MCP: read & write**      | Everything above, plus cancel subscriptions, refund, delete customers, answer tickets, create and edit paywalls |
 | **Server SDK**             | No MCP access — this is the key for the [server SDK](/docs-v2/sdk-v3), keep using it there |
 
 <Callout type="warning">
@@ -119,6 +120,16 @@ The agent sees only the tools its key allows — a read-only key does not see wr
 | `refund_subscription` | write  | Fully refund the latest paid charge of a subscription                                               |
 | `refund_transaction`  | write  | Fully refund one payment                                                                            |
 | `delete_customer`     | write  | Deactivate a customer account and sign it out. Does **not** cancel their subscriptions.            |
+
+### Paywalls
+
+| Tool             | Access | What it does                                                                                                   |
+| ---------------- | ------ | -------------------------------------------------------------------------------------------------------------- |
+| `get_paywall`    | read   | Full configuration of one paywall: texts, design, trial, payments mode, translations, prices and local prices  |
+| `create_paywall` | write  | Create a new SDK v3 paywall in test payments mode. Connect payment processors in the dashboard before going live |
+| `update_paywall` | write  | Change the name, settings or prices of a paywall. Only what the agent passes changes, and it reaches users right away |
+
+Price changes are blocked while an A/B price experiment runs on the paywall. Payment processors, custom domains and tokenization are set up in the dashboard, not through MCP.
 
 ### Support tickets
 
