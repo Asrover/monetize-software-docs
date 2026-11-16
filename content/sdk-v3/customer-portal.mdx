@@ -183,6 +183,8 @@ Without an explicit `returnUrl` the backend falls back in this order:
 
 For self-hosted apps, **set `returnUrl` explicitly** — otherwise users round-trip through the online service's domain after every portal session, which feels off-brand and exposes implementation details.
 
+Polar is an exception: `returnUrl` and the Shop URL are ignored there. The back button of the Polar portal leads to the paywall's own return page on its `custom_domain` (or to the site configured for the payment processor).
+
 <Callout type="info">
   **Freemius doesn't have a hosted portal** — `getCustomerPortalUrl()` throws `PaywallError('forbidden', { status: 403 })` for Freemius subscriptions. For Freemius users, build cancel/renew UI from `listPurchases()` + `cancelSubscription()` directly.
 </Callout>
