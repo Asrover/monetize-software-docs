@@ -15,7 +15,7 @@ import {
 Learn how to implement tokenized paywalls that limit user actions based on purchased quotas.
 
 <Callout>
-  **What is tokenization?** Tokenization allows you to create subscription plans that include specific token allocations for different actions. Users consume tokens when performing actions, and their token quota is replenished monthly when their subscription renews. This is ideal for API-based services, AI applications, and metered usage business models.
+  **What is tokenization?** Tokenization allows you to create subscription plans that include specific token allocations for different actions. Users consume tokens when performing actions, and their token quota is set again on every payment: a monthly plan grants the monthly quota, a yearly plan grants twelve times the monthly quota at once. This is ideal for API-based services, AI applications, and metered usage business models.
 </Callout>
 
 <Accordion>
@@ -72,7 +72,9 @@ Learn how to implement tokenized paywalls that limit user actions based on purch
 Tokenized paywalls provide:
 
 - **Subscription with token quotas** - Users pay for subscription plans that include specific token allocations
-- **Monthly token renewal** - Token quotas are replenished when subscription renews each month
+- **Quota on every payment** - On each payment and renewal the balance is set to the plan's quota: the monthly quota for a monthly plan, twelve times that for a yearly plan, granted at once. Unused tokens do not carry over
+- **One quota per paywall** - The quota is configured for the paywall and applies to all of its subscription prices. One-time (lifetime) purchases do not grant tokens, and there are no top-up packs or pay-as-you-go billing
+- **Access is separate from the balance** - `getAccess()` looks at the subscription only. When the quota runs out, the rest of your product keeps working and only token-gated requests are refused. To sell API usage separately from an existing product, use a separate paywall for it
 - **No custom auth server needed** - Tokens are stored and managed on our servers, eliminating the need to build your own authorization infrastructure for third-party API providers
 - **Trial systems** - Offer free trial quotas to new users before subscription
 - **Multiple action types** - Different token costs for different types of operations

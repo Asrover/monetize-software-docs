@@ -88,17 +88,17 @@ Target specific audiences based on their location:
   <tbody>
     <Table.Tr>
       <Table.Td>**Tier 1**</Table.Td>
-      <Table.Td>US, UK, Canada, Australia, etc.</Table.Td>
+      <Table.Td>United States, Canada, United Kingdom, Ireland, Germany, France, Italy, Spain, Portugal, Netherlands, Belgium, Austria, Switzerland, Poland, Czechia, Slovenia, Sweden, Denmark, Finland, Norway, Iceland, Australia, New Zealand</Table.Td>
       <Table.Td>Lower discounts, higher margins</Table.Td>
     </Table.Tr>
     <Table.Tr>
       <Table.Td>**Tier 2**</Table.Td>
-      <Table.Td>European countries, Japan, etc.</Table.Td>
+      <Table.Td>Brazil, Argentina, Japan, South Korea, Hong Kong, Singapore, United Arab Emirates, Turkey, Russia, Belarus, Ukraine, Moldova, Romania, Bulgaria, Greece, Hungary, Slovakia, Croatia, Serbia, Bosnia and Herzegovina, Albania, North Macedonia, Montenegro, Lithuania, Latvia, Estonia, Cyprus, Malta, Andorra</Table.Td>
       <Table.Td>Moderate discounts</Table.Td>
     </Table.Tr>
     <Table.Tr>
       <Table.Td>**Tier 3**</Table.Td>
-      <Table.Td>Other countries</Table.Td>
+      <Table.Td>Every country that is not in Tier 1 or Tier 2</Table.Td>
       <Table.Td>Higher discounts, volume focus</Table.Td>
     </Table.Tr>
     <Table.Tr>
@@ -246,7 +246,7 @@ const valueOffers = {
 - **No start date.** An offer has only an end: an end date or a duration timer. It is active from the moment you connect it to the paywall, so to start a campaign on a given day, connect the offer on that day.
 - **End date vs duration.** An end-date offer is applied by the backend automatically. A duration offer counts down in the buyer's browser, so it is applied only when the checkout request carries its `offerId`: the SDK paywall UI passes it for you; with the REST API or a headless `createCheckout` you pass it yourself.
 - **Renewals.** On Stripe, Paddle, Polar and Freemius the discounted price becomes the price of the subscription: the discount applies to the first payment and to every renewal. A "first payment only" discount is not available.
-- **Freemius.** The discount is applied with a one-time coupon that the platform creates automatically for each checkout — nothing has to be set up in Freemius. The percentage must be a whole number from 1 to 99.
+- **Freemius.** The discount is applied with a one-time coupon that the platform creates automatically for each checkout — nothing has to be set up in Freemius. The percentage must be a whole number from 1 to 99. Freemius cart-abandonment emails are switched off for checkouts opened with an offer discount: their recovery link cannot carry the one-time coupon and would show the full price.
 - **Webhooks.** Webhook events don't include the offer ID, the discount percentage or the amount actually paid: `data.price` carries the base price. To tell promotional purchases apart, pass a marker in `userMeta` when you start the checkout — it comes back in `data.user.metadata`.
 
 ## Offer Management

@@ -312,9 +312,12 @@ async function handleSubscriptionCreated(data) {
 
 The system automatically retries webhook delivery on failure:
 
-- **Number of attempts:** 5 attempts
-- **Intervals:** 5, 10, 20, 40, and 80 minutes
-- **Retry conditions:** HTTP status 5xx or connection timeout
+- **Number of attempts:** 5 in total — the first delivery and 4 retries
+- **Intervals between attempts:** 5, 10, 20 and 40 minutes (plus up to a minute of queue processing), so the last attempt arrives about 75–80 minutes after the first one
+- **Retry conditions:** any non-2xx response, a connection error, or no response within 5 seconds
+- **After the last attempt** the event is not sent again. Respond with 2xx right away and process the event asynchronously; if you missed one, reconcile through [`GET /api/v1/paywall/{id}/user`](/docs-v2/sdk-v3/rest-api)
+
+Retries are sent by the platform itself, not by the payment processor. Every attempt is listed in **Settings → Webhooks** under the webhook's logs.
 
 ## Logging
 
