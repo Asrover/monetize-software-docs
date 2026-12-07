@@ -85,14 +85,14 @@ Use the [Get Prices API](/docs-v2/sdk-v2/server-side/get-prices) to retrieve ava
 | ------------ | ------ | ---------------------------------------- |
 | `email`      | string | User's email address                     |
 | `priceId`    | string | Price ID from your paywall configuration |
-| `successUrl` | string | URL to redirect after successful payment |
-| `errorUrl`   | string | URL to redirect after payment failure. Not used with Stripe and Freemius: their checkouts have no back link |
-| `shopUrl`    | string | URL to redirect if user cancels checkout. Not used with Stripe: Stripe Checkout has no back link |
 
 ### Optional Fields
 
 | Field                  | Type    | Description                                                                                                                                                                                                                                                                                                  |
 | ---------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `successUrl`           | string  | URL to send the buyer to after a successful payment. If omitted, the buyer lands on the paywall's own success page. With Polar and Creem the processor never gets this address: the buyer returns through the paywall's own success page, which then sends them on to your `successUrl`. Must be an `http(s)` URL. |
+| `errorUrl`             | string  | URL to send the buyer to after a failed or cancelled payment. If omitted, the paywall's own error page is used. Not used with Stripe, Freemius, Polar and Creem: their checkouts have no back link, so the buyer closes the tab to cancel. Must be an `http(s)` URL. |
+| `shopUrl`              | string  | URL of the checkout's back link. Not used with Stripe, Chargebee, Freemius, Polar and Creem. Must be an `http(s)` URL. |
 | `ignoreActivePurchase` | boolean | Whether to ignore existing active purchases (default: false). By default, if a user already has an active subscription, calling start checkout returns a 409 error. To allow user subscription upgrades, pass this argument as true - the previous subscription will be cancelled after successful purchase. |
 | `trial_days`           | number  | Number of trial days to include in subscription. Pass `0` to disable the trial; if omitted or `null`, the trial from your paywall settings is used.                                                                                                                                                         |
 | `localCurrency`        | string  | Currency code (ISO 4217) to display prices in checkout. Defaults to USD if not specified. Before using a different currency, you must add local prices in the Pricing section of your dashboard settings.                                                                                                    |

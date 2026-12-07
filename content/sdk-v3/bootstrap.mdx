@@ -239,7 +239,8 @@ Returns a checkout URL for the chosen `priceId`. Use it when you drive your own 
 billing.createCheckout(params: {
   priceId: string;
   successUrl?: string;
-  /** errorUrl / shopUrl are not used with Stripe and Freemius: their
+  /** errorUrl is not used with Stripe, Freemius, Polar and Creem; shopUrl
+   *  is not used with Stripe, Chargebee, Freemius, Polar and Creem: their
    *  checkouts have no back link. */
   errorUrl?: string;
   shopUrl?: string;
